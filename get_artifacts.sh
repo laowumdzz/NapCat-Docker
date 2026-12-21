@@ -9,7 +9,7 @@ trap 'rm -f -- "$archive"' EXIT
 curl -fLsS --connect-timeout 20 --max-time 1800 \
     --proto '=http,https' --proto-redir '=http,https' \
     -H "Authorization: Bearer $token" \
-    "https://github.com/NapNeko/NapCatQQ/releases/download/$version/NapCat.Shell.zip" \
+    "https://github.com/laowumdzz/NapCatQQ-Latest/releases/download/$version/NapCat.Shell.zip" \
     -o "$archive"
 unzip -tq "$archive"
 mv -- "$archive" NapCat.Shell.zip
