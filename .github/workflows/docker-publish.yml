@@ -38,7 +38,7 @@ jobs:
       # Fork from https://github.com/koishijs/boilerplate/blob/master/.github/workflows/docker.yml
       - name: Run buildx and push
         env:
-          DOCKER_REPO: mlikiowa/napcat-docker
+          DOCKER_REPO: laowu000/napcat-docker
           NAPCAT_VERSION: ${{ steps.release.outputs.tag }}
         run: |
           docker buildx build \
