@@ -27,7 +27,8 @@ RUN set -eux; \
 RUN set -eux; \
     arch=$(arch | sed s/aarch64/arm64/ | sed s/x86_64/amd64/); \
     RAW_URL="https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_${arch}_01.deb"; \
-    SIGN_URL=$(node /tmp/sign.js "$RAW_URL"); \
+    SIGN_URL=$(node -e 'const { signDownload } = require("/tmp/sign.js"); signDownload(process.argv[1]).then(r => process.stdout.write(r.url)).catch(e => { console.error(e); process.exit(1); });' "$RAW_URL"); \
+    test -n "$SIGN_URL"; \
     curl --retry 3 --connect-timeout 30 --max-time 600 -fL -o linuxqq.deb "$SIGN_URL"; \
     dpkg -i --force-depends linuxqq.deb && rm linuxqq.deb
 
