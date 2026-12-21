@@ -1,6 +1,6 @@
 FROM laowu000/napcat-docker:base
 
-ARG NODE_VERSION=v24.24.0
+ARG NODE_VERSION=24.24.0
 
 RUN useradd --no-log-init -d /app napcat
 
