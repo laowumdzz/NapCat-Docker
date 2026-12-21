@@ -1,5 +1,7 @@
 FROM laowu000/napcat-docker:base
 
+ARG NODE_VERSION=v24.24.0
+
 RUN useradd --no-log-init -d /app napcat
 
 WORKDIR /app
@@ -8,10 +10,19 @@ COPY NapCat.Shell.zip entrypoint.sh /app/
 COPY templates/templates/ /app/templates/
 COPY .github/scripts/sign.js /tmp
 
-RUN curl -fsSL https://raw.githubusercontent.com/mklement0/n-install/stable/bin/n-install | bash -s 24
-
-ENV N_PREFIX=/root/n
-ENV PATH="/root/n/bin:${PATH}"
+RUN set -eux; \
+    arch=$(uname -m); \
+    case "$arch" in \
+        x86_64)          node_arch=x64   ;; \
+        aarch64|arm64)   node_arch=arm64 ;; \
+        *) echo "unsupported arch: $arch" >&2; exit 1 ;; \
+    esac; \
+    url="https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${node_arch}.tar.gz"; \
+    curl --retry 3 --connect-timeout 30 --max-time 600 -fsSL "$url" -o /tmp/node.tar.gz; \
+    tar -xzf /tmp/node.tar.gz -C /usr/local --strip-components=1; \
+    rm -f /tmp/node.tar.gz; \
+    node -v; \
+    npm -v
 
 RUN set -eux; \
     arch=$(arch | sed s/aarch64/arm64/ | sed s/x86_64/amd64/); \
